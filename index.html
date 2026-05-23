@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Rawan 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffdce8,#ffeef5,#fff7fb);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* خلفية */
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    animation:move 15s infinite alternate ease-in-out;
+}
+
+.circle1{
+    width:350px;
+    height:350px;
+    background:#ff8fc1;
+    top:-100px;
+    left:-100px;
+}
+
+.circle2{
+    width:300px;
+    height:300px;
+    background:#ffc0dd;
+    bottom:-80px;
+    right:-80px;
+}
+
+.circle3{
+    width:250px;
+    height:250px;
+    background:#ffd6eb;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+@keyframes move{
+    100%{
+        transform:translate(40px,-40px) scale(1.1);
+    }
+}
+
+/* نجوم */
+
+.star{
+    position:absolute;
+    color:white;
+    font-size:12px;
+    animation:twinkle 2s infinite ease-in-out;
+    opacity:.7;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:.2;
+        transform:scale(.5);
+    }
+}
+
+/* قلوب */
+
+.heart{
+    position:absolute;
+    bottom:-30px;
+    animation:float linear forwards;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(.5);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+/* الكارد */
+
+.container{
+    width:92%;
+    max-width:850px;
+    height:85vh;
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:35px;
+    box-shadow:0 20px 60px rgba(255,105,180,.15);
+    position:relative;
+    z-index:2;
+    overflow:hidden;
+}
+
+/* صفحات */
+
+.page{
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0;
+    left:0;
+    padding:40px;
+    display:none;
+    overflow-y:auto;
+    animation:fade .8s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* loading */
+
+#loading{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#ffdce8,#fff);
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:20px;
+}
+
+.loader{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:8px solid #ffd6e8;
+    border-top:8px solid #ff5fa2;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* login */
+
+.login-box{
+    width:100%;
+    max-width:420px;
+    margin:auto;
+    margin-top:60px;
+    text-align:center;
+}
+
+.title{
+    font-size:55px;
+    color:#ff4f98;
+    font-weight:900;
+}
+
+.sub{
+    color:#b86a8f;
+    margin:15px 0 30px;
+    font-size:18px;
+}
+
+input{
+    width:100%;
+    padding:18px;
+    border:none;
+    outline:none;
+    border-radius:20px;
+    background:rgba(255,255,255,.5);
+    margin-bottom:20px;
+    text-align:center;
+    font-size:18px;
+    color:#8c5974;
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    background:#ff5fa2;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff3f8d;
+}
+
+/* الكتابة */
+
+.typing{
+    margin-top:30px;
+    line-height:2.2;
+    font-size:24px;
+    color:#7d556b;
+    white-space:pre-wrap;
+    min-height:220px;
+}
+
+.line{
+    width:120px;
+    height:5px;
+    background:#ff8dbb;
+    border-radius:50px;
+    margin:20px auto;
+}
+
+/* buttons */
+
+.btns{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+/* gallery */
+
+.gallery{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:28px;
+    padding-bottom:20px;
+}
+
+.card{
+    background:rgba(255,255,255,.95);
+    border-radius:24px;
+    padding:12px;
+    box-shadow:
+    0 10px 30px rgba(255,105,180,.15),
+    0 0 15px rgba(255,255,255,.5);
+
+    transition:.45s ease;
+    transform:rotate(var(--rot));
+    overflow:hidden;
+    position:relative;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        180deg,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    pointer-events:none;
+}
+
+.card:hover{
+    transform:scale(1.06) rotate(0deg);
+
+    box-shadow:
+    0 15px 40px rgba(255,105,180,.25),
+    0 0 20px rgba(255,255,255,.6);
+}
+
+.card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:18px;
+    transition:.5s;
+}
+
+.card:hover img{
+    transform:scale(1.05);
+}
+
+.caption{
+    margin-top:14px;
+    color:#a06683;
+    font-weight:700;
+    font-size:16px;
+    text-align:center;
+    letter-spacing:.3px;
+}
+
+/* النهاية */
+
+.final-text{
+    margin-top:80px;
+    text-align:center;
+}
+
+.final-text h1{
+    color:#ff4f98;
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.final-text p{
+    font-size:24px;
+    color:#91627a;
+    line-height:2;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#c57d9f;
+    font-size:14px;
+}
+
+@media(max-width:700px){
+
+    .page{
+        padding:25px;
+    }
+
+    .title{
+        font-size:42px;
+    }
+
+    .typing{
+        font-size:20px;
+    }
+
+    .final-text h1{
+        font-size:42px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+</div>
+
+<!-- الموسيقى -->
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- loading -->
+
+<div id="loading">
+
+    <div class="loader"></div>
+
+    <h2 style="color:#ff4f98;">
+        Loading Love ... 💖
+    </h2>
+
+</div>
+
+<!-- container -->
+
+<div class="container">
+
+    <!-- login -->
+
+    <div class="page active" id="loginPage">
+
+        <div class="login-box">
+
+            <div class="title">
+                روان 🎀
+            </div>
+
+            <div class="sub">
+                مكان صغير معمول بحب مخصوص ليكي 💖
+            </div>
+
+            <input
+            type="password"
+            id="password"
+            placeholder="ادخلي الباسورد ✨">
+
+            <button onclick="login()">
+                دخول 💕
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- الكلام -->
+
+    <div class="page" id="textPage">
+
+        <div class="title">
+            Happy Birthday 💖
+        </div>
+
+        <div class="line"></div>
+
+        <div class="typing" id="typing"></div>
+
+        <div class="btns">
+
+            <button onclick="goGallery()">
+                التالي 📸
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- الصور -->
+
+    <div class="page" id="galleryPage">
+
+        <div class="title">
+            ذكرياتنا ✨
+        </div>
+
+        <div class="line"></div>
+
+        <div class="gallery">
+
+            <div class="card" style="--rot:-3deg;">
+                <img src="1000108197.jpg" alt="Rawan">
+                <div class="caption">
+                    أجمل ضحكة في الدنيا 💖
+                </div>
+            </div>
+
+            <div class="card" style="--rot:3deg;">
+                <img src="1000108196.jpg" alt="Rawan">
+                <div class="caption">
+                    قمر بكل تفاصيلك ✨
+                </div>
+            </div>
+
+            <div class="card" style="--rot:-2deg;">
+                <img src="1000108195.jpg" alt="Rawan">
+                <div class="caption">
+                    ستايل يجنن 🌸
+                </div>
+            </div>
+
+            <div class="card" style="--rot:4deg;">
+                <img src="1000108194.jpg" alt="Rawan">
+                <div class="caption">
+                    منورة الدنيا دايمًا 🎀
+                </div>
+            </div>
+
+        </div>
+
+        <div class="btns">
+
+            <button onclick="goFinal()">
+                التالي 💌
+            </button>
+
+            <button
+            onclick="backText()"
+            style="background:#a56d86;">
+
+                رجوع
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- النهاية -->
+
+    <div class="page" id="finalPage">
+
+        <div class="final-text">
+
+            <h1>
+                روان 💖
+            </h1>
+
+            <p>
+                كل سنة وانتي سعيدة 🎂<br>
+                ويارب الضحكة دي متفارقكيش أبدًا ✨<br>
+                وتفضلي دايمًا أحلى وألطف حد 🌸<br><br>
+
+                وجودك جميل بجد 💕
+            </p>
+
+            <div class="btns">
+
+                <button onclick="restartSite()">
+                    من البداية 🎀
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Made With Love ✨
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* loading */
+
+setTimeout(()=>{
+
+    document.getElementById("loading").style.display="none";
+
+},2500);
+
+/* النجوم */
+
+for(let i=0;i<40;i++){
+
+    let star=document.createElement("div");
+
+    star.classList.add("star");
+
+    star.innerHTML="✦";
+
+    star.style.left=Math.random()*100+"vw";
+
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.animationDuration=
+    (Math.random()*3+1)+"s";
+
+    star.style.fontSize=
+    (Math.random()*10+8)+"px";
+
+    document.body.appendChild(star);
+
+}
+
+/* القلوب */
+
+function createHeart(){
+
+    let heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=
+    (Math.random()*20+15)+"px";
+
+    heart.style.animationDuration=
+    (Math.random()*3+4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },7000);
+
+}
+
+setInterval(createHeart,300);
+
+/* login */
+
+function login(){
+
+    let pass=
+    document.getElementById("password").value;
+
+    if(pass==="Anas010@#$"){
+
+        switchPage("loginPage","textPage");
+
+        document.getElementById("music").play();
+
+        writeText();
+
+    }else{
+
+        alert("الباسورد غلط 💔");
+
+    }
+
+}
+
+document
+.getElementById("password")
+.addEventListener("keypress",(e)=>{
+
+    if(e.key==="Enter"){
+
+        login();
+
+    }
+
+});
+
+/* الكتابة */
+
+const text=`
+
+كل سنة وانتي أجمل حاجة حصلت 💖
+
+وجودك بيخلي كل حاجة أهدى وأحلى ✨
+
+يارب تفضلي دايمًا مبسوطة وسعيدة 🌸
+
+وتحققي كل اللي نفسك فيه 🎀
+
+وتفضلي منورة الدنيا بضحكتك الجميلة 💕
+
+Happy Birthday Rawan 🎂
+
+`;
+
+let i=0;
+
+function writeText(){
+
+    if(i<text.length){
+
+        document.getElementById("typing")
+        .innerHTML+=text.charAt(i);
+
+        i++;
+
+        setTimeout(writeText,45);
+
+    }
+
+}
+
+/* التنقل */
+
+function switchPage(hide,show){
+
+    document
+    .getElementById(hide)
+    .classList.remove("active");
+
+    document
+    .getElementById(show)
+    .classList.add("active");
+
+}
+
+function goGallery(){
+
+    switchPage("textPage","galleryPage");
+
+}
+
+function backText(){
+
+    switchPage("galleryPage","textPage");
+
+}
+
+function goFinal(){
+
+    switchPage("galleryPage","finalPage");
+
+}
+
+function restartSite(){
+
+    switchPage("finalPage","textPage");
+
+}
+
+</script>
+
+</body>
+</html>
